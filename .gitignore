@@ -37,3 +37,8 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+# Android signing files
+android/*.jks
+android/key.properties
+android/upload_certificate.pem
+android/app/old-google-services.json

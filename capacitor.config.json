@@ -1,13 +1,20 @@
 {
-  "appId": "com.heartlink.app",
+  "appId": "com.heartlinkdatingapp.app",
   "appName": "HeartLink",
   "webDir": "dist",
   "bundledWebRuntime": false,
+
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 3000,
       "backgroundColor": "#ffffff",
       "showSpinner": false
+    },
+
+    "StatusBar": {
+      "overlaysWebView": false,
+      "backgroundColor": "#ffffff",
+      "style": "DARK"
     }
   }
 }

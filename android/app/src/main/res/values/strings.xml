@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">HeartLink</string>
     <string name="title_activity_main">HeartLink</string>
-    <string name="package_name">com.heartlink.app</string>
-    <string name="custom_url_scheme">com.heartlink.app</string>
+    <string name="package_name">com.heartlinkdatingapp.app</string>
+    <string name="custom_url_scheme">com.heartlinkdatingapp.app</string>
 </resources>

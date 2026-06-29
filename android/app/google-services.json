@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "675454563061",
-    "project_id": "heartlink-b120d",
-    "storage_bucket": "heartlink-b120d.firebasestorage.app"
+    "project_number": "27449516248",
+    "project_id": "heartlink-dating",
+    "storage_bucket": "heartlink-dating.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:675454563061:android:39ab3c8e9f918b789e0bbc",
+        "mobilesdk_app_id": "1:27449516248:android:2b77ad2aee4aabbaa477ad",
         "android_client_info": {
-          "package_name": "com.heartlink.app"
+          "package_name": "com.heartlinkdatingapp.app"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDYxIWqWcTGQbRMtyVnRmjPcGJt4GK8mm8"
+          "current_key": "AIzaSyDLHs2Dy0MFyX4Lwe8TreOKr0j4SIx2850"
         }
       ],
       "services": {
