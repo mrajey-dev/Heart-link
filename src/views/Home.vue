@@ -3,14 +3,28 @@
     <!-- Gradient Header with Glow -->
     <div class="hero-header">
       <div class="header-glow"></div>
+      <div class="header-links" aria-hidden="true"></div>
       <div class="header-content">
+        <div class="brand-row">
+          <svg class="brand-mark" width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="15" cy="20" r="10.5" stroke="url(#markGrad)" stroke-width="3"/>
+            <circle cx="25" cy="20" r="10.5" stroke="url(#markGrad)" stroke-width="3"/>
+            <defs>
+              <linearGradient id="markGrad" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0" stop-color="#FFD27A"/>
+                <stop offset="1" stop-color="#FF6B57"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-word">Heart Link</span>
+        </div>
         <div class="hero-badge"><i class="fas fa-sparkles"></i> Curated matches</div>
         <h1 class="main-title">Find Your <span class="accent">Vibe</span></h1>
         <p class="sub-headline">Thoughtful connections that feel effortless.</p>
         <!-- Rotation Indicator -->
         <div class="rotation-indicator" v-if="!hasActiveFilters()">
-          <i class="fas fa-sync-alt"></i> 
-          <span>Fresh perspective every refresh ✨</span>
+          <i class="fas fa-sync-alt"></i>
+          <span>Fresh perspective every refresh</span>
         </div>
       </div>
 
@@ -19,10 +33,11 @@
         <div class="search-container" :class="{ focused: searchFocused }">
           <i class="fas fa-search search-icon"></i>
           <div class="search-input-wrapper">
-            <input 
-              type="text" 
-              v-model="search" 
+            <input
+              type="text"
+              v-model="search"
               class="search-input-modern"
+              aria-label="Search companions by name, city or vibe"
               @focus="searchFocused = true"
               @blur="searchFocused = false"
             />
@@ -32,46 +47,46 @@
             </div>
           </div>
         </div>
-        <button class="filter-chip" :class="{ active: showFilter }" @click="toggleFilter">
-          <i class="fas fa-sliders-h"></i> Filters
+        <button class="filter-chip" :class="{ active: showFilter }" @click="toggleFilter" :aria-expanded="showFilter" aria-label="Open filters">
+          <i class="fas fa-sliders-h"></i> <span class="filter-chip-label">Filters</span>
         </button>
       </div>
     </div>
 
     <!-- Advanced Filter Modal (Slide Down) -->
     <transition name="filter-slide">
-      <div v-if="showFilter" class="filter-modal">
+      <div v-if="showFilter" class="filter-modal" role="dialog" aria-label="Refine your matches">
         <div class="filter-modal-header">
-          <h3><i class="fas fa-magic"></i> Refine Magic</h3>
-          <button class="close-filter" @click="showFilter = false"><i class="fas fa-times"></i></button>
+          <h3><i class="fas fa-magic"></i> Refine Your Search</h3>
+          <button class="close-filter" @click="showFilter = false" aria-label="Close filters"><i class="fas fa-times"></i></button>
         </div>
         <div class="filter-grid">
           <div class="filter-field">
-            <label><i class="fas fa-user-check"></i> Status</label>
-            <input type="text" v-model="filters.status" placeholder="e.g., Active, Busy">
+            <label for="f-status"><i class="fas fa-user-check"></i> Status</label>
+            <input id="f-status" type="text" v-model="filters.status" placeholder="e.g., Active, Busy">
           </div>
           <div class="filter-field">
-            <label><i class="fas fa-tag"></i> Subtitle</label>
-            <input type="text" v-model="filters.subtitle" placeholder="Interests, vibe">
+            <label for="f-subtitle"><i class="fas fa-tag"></i> Vibe</label>
+            <input id="f-subtitle" type="text" v-model="filters.subtitle" placeholder="Interests, vibe">
           </div>
           <div class="filter-field">
-            <label><i class="fas fa-city"></i> City</label>
-            <input type="text" v-model="filters.city" placeholder="City">
+            <label for="f-city"><i class="fas fa-city"></i> City</label>
+            <input id="f-city" type="text" v-model="filters.city" placeholder="City">
           </div>
           <div class="filter-field">
-            <label><i class="fas fa-map-marker-alt"></i> State</label>
-            <input type="text" v-model="filters.state" placeholder="State">
+            <label for="f-state"><i class="fas fa-map-marker-alt"></i> State</label>
+            <input id="f-state" type="text" v-model="filters.state" placeholder="State">
           </div>
           <div class="filter-field">
-            <label><i class="fas fa-certificate"></i> Verified</label>
-            <select v-model="filters.verified_badge">
+            <label for="f-verified"><i class="fas fa-certificate"></i> Verified</label>
+            <select id="f-verified" v-model="filters.verified_badge">
               <option value="">Everyone</option>
-              <option value="1">Verified Only</option>
+              <option value="1">Verified only</option>
             </select>
           </div>
           <div class="filter-field">
-            <label><i class="fas fa-heartbeat"></i> Habits</label>
-            <input type="text" v-model="filters.habits" placeholder="Gym, Yoga, Coffee">
+            <label for="f-habits"><i class="fas fa-heartbeat"></i> Habits</label>
+            <input id="f-habits" type="text" v-model="filters.habits" placeholder="Gym, Yoga, Coffee">
           </div>
         </div>
         <div class="filter-actions">
@@ -88,15 +103,19 @@
       </div>
 
       <div v-else-if="displayedPeople.length === 0" class="empty-state">
-        <i class="fas fa-heart-broken"></i>
-        <h3>No companions found</h3>
-        <p>Try adjusting your filters or check back later</p>
+        <svg class="empty-mark" width="56" height="56" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="15" cy="20" r="10" stroke="#E7D9DE" stroke-width="3"/>
+          <circle cx="25" cy="20" r="10" stroke="#E7D9DE" stroke-width="3"/>
+        </svg>
+        <h3>No one matches that yet</h3>
+        <p>Try loosening a filter or clearing your search to see more people.</p>
+        <button class="btn-apply empty-cta" @click="clearFilters">Clear filters</button>
       </div>
 
       <transition-group name="card-list" tag="div" class="cards-grid">
-        <div 
-          class="companion-card" 
-          v-for="person in displayedPeople" 
+        <div
+          class="companion-card"
+          v-for="person in displayedPeople"
           :key="person.id"
           :data-id="person.id"
           :ref="el => setCardRef(el, person.id)"
@@ -104,7 +123,7 @@
           <!-- Media Section (Video/Image) -->
           <div class="media-wrapper" @click="goToDetails(person.id)">
             <div v-if="person.introduction_video" class="video-container">
-              <video 
+              <video
                 :ref="el => setVideoRef(el, person.id)"
                 :data-video-id="person.id"
                 class="card-media"
@@ -118,22 +137,26 @@
                 @pause="onVideoPause(person.id)"
               ></video>
               <div class="video-overlay" v-if="controlsVisible[person.id]" @click.stop>
-                <button class="video-ctrl" @click.stop="toggleVideo(person.id)">
+                <button class="video-ctrl" @click.stop="toggleVideo(person.id)" :aria-label="playingVideo === person.id ? 'Pause video' : 'Play video'">
                   <i :class="playingVideo === person.id ? 'fas fa-pause' : 'fas fa-play'"></i>
                 </button>
-                <button class="video-ctrl" @click.stop="toggleSound(person.id)">
+                <button class="video-ctrl" @click.stop="toggleSound(person.id)" :aria-label="videoMuted[person.id] ? 'Unmute video' : 'Mute video'">
                   <i :class="videoMuted[person.id] ? 'fas fa-volume-mute' : 'fas fa-volume-up'"></i>
                 </button>
               </div>
+              <div class="media-fade"></div>
             </div>
-            <img v-else class="card-media" :src="person.profile_photo" alt="profile" />
+            <template v-else>
+              <img class="card-media" :src="person.profile_photo" :alt="`Photo of ${person.first_name || person.name}`" />
+              <div class="media-fade"></div>
+            </template>
 
             <!-- Top Badges -->
             <div class="card-badges">
               <div class="rating-badge">
                 <i class="fas fa-star"></i> {{ person.rating || 'New' }}
               </div>
-              <button class="like-btn" :class="{ liked: person.liked }" @click.stop="toggleFavourite(person)">
+              <button class="like-btn" :class="{ liked: person.liked }" @click.stop="toggleFavourite(person)" :aria-label="person.liked ? 'Remove like' : 'Like this profile'">
                 <i class="fas fa-heart"></i>
                 <span class="like-count" v-if="person.like_count > 0">{{ person.like_count }}</span>
               </button>
@@ -144,17 +167,15 @@
           <div class="card-info">
             <div class="name-row">
               <h3>
-                {{ person.first_name || person.name }} {{ person.last_name || '' }} 
-                <img 
-                  v-if="person.verified_badge == 1" 
-                  src="https://cdn-icons-png.flaticon.com/512/7641/7641584.png" 
-                  alt="Verified"
-                  class="verified-icon"
-                >
+                {{ person.first_name || person.name }} {{ person.last_name || '' }}
+                <svg v-if="person.verified_badge == 1" class="verified-icon" viewBox="0 0 24 24" width="16" height="16" aria-label="Verified profile">
+                  <path fill="#FF8C3A" d="M12 2l2.4 2.1 3.1-.5 1 3 2.9 1.4-.6 3.1 1.9 2.5-1.9 2.5.6 3.1-2.9 1.4-1 3-3.1-.5L12 22l-2.4-2.1-3.1.5-1-3-2.9-1.4.6-3.1L1.3 10l1.9-2.5-.6-3.1 2.9-1.4 1-3 3.1.5L12 2z"/>
+                  <path fill="#fff" d="M9.9 12.7l-1.7-1.7-1.1 1.1 2.8 2.8 5-5-1.1-1.1z"/>
+                </svg>
               </h3>
-              <span class="distance"><i class="fa fa-map-marker" style="color: #ff4d6d;"></i> {{ person.city || 'Nearby' }}</span>
+              <span class="distance"><i class="fa fa-map-marker"></i> {{ person.city || 'Nearby' }}</span>
             </div>
-            <p class="status-tag">{{ person.status || '✨ Open to connect' }}</p>
+            <p class="status-tag"><i class="fas fa-circle status-dot"></i>{{ person.status || 'Open to connect' }}</p>
             <p class="subtitle" v-if="person.subtitle">{{ person.subtitle }}</p>
             <div class="action-row">
               <button class="chat-preview-btn" @click="goToDetails(person.id)">
@@ -168,19 +189,20 @@
       <!-- Loading More Indicator -->
       <div v-if="loadingMore" class="loader-more">
         <div class="dot-floating"></div>
-        <span>Loading more sparks...</span>
+        <span>Finding more people nearby</span>
       </div>
 
       <!-- End of content message -->
       <div v-if="!hasMore && displayedPeople.length > 0" class="end-message">
         <i class="fas fa-heart"></i>
-        <p>You've seen everyone! ✨</p>
+        <p>You've seen everyone for now</p>
+        <span class="end-sub">Check back soon for new faces</span>
       </div>
     </div>
 
     <!-- Bottom Navigation Component -->
-    <BottomNav 
-      :activeNav="activeNav" 
+    <BottomNav
+      :activeNav="activeNav"
       :userGender="userGender"
       :userProfilePhoto="user.profile_photo"
       @open-search="openSearchFocus"
@@ -228,6 +250,7 @@ export default {
       controlTimeouts: {},
       videoRefs: {},
       cardRefs: {},
+      lastViewedId: null,
       user: {
         first_name: "",
         last_name: "",
@@ -273,21 +296,43 @@ export default {
     }
   },
   async mounted() {
+    if (window.history && 'scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
     const storedUser = JSON.parse(localStorage.getItem("user"));
     this.userGender = storedUser?.gender || null;
     await this.loadUser();
-    await this.loadUsers(1);
+
+    const restored = this.restoreHomeState();
+    if (!restored) {
+      await this.loadUsers(1);
+    }
+
     this.startTypingAnimation();
-    
+
     this.$nextTick(() => {
       this.setupIntersectionObserver();
       this.setupSmoothScrollBehavior();
     });
-    
-    window.addEventListener("scroll", this.handleScroll);
+
+    window.addEventListener("scroll", this.handleScroll, { passive: true });
   },
-  beforeDestroy() {
+  activated() {
+    window.addEventListener("scroll", this.handleScroll, { passive: true });
+    this.restoreHomeState();
+  },
+  deactivated() {
     window.removeEventListener("scroll", this.handleScroll);
+    this.saveHomeState();
+  },
+  beforeRouteLeave(to, from, next) {
+    this.saveHomeState();
+    next();
+  },
+  beforeUnmount() {
+    window.removeEventListener("scroll", this.handleScroll);
+    this.saveHomeState();
     if (this.observer) this.observer.disconnect();
     if (this.smoothScrollObserver) this.smoothScrollObserver.disconnect();
     Object.values(this.controlTimeouts).forEach(clearTimeout);
@@ -347,12 +392,12 @@ export default {
       this.currentDisplayIndex = 0;
       this.displayedPeople = [];
       this.hasMore = true;
-      
+
       // Reset rotation when searching/filtering
       if (this.hasActiveFilters()) {
         localStorage.removeItem('dating_rotation_offset');
       }
-      
+
       this.loadUsers(1);
     },
 
@@ -416,15 +461,15 @@ export default {
       const windowHeight = window.innerHeight;
       const fullHeight = document.documentElement.scrollHeight;
 
-      if (scrollTop + windowHeight >= fullHeight - 400 && 
-          !this.loadingMore && 
-          this.hasMore && 
+      if (scrollTop + windowHeight >= fullHeight - 400 &&
+          !this.loadingMore &&
+          this.hasMore &&
           this.currentDisplayIndex < this.allPeople.length) {
         this.loadNextBatch();
       }
 
-      if (scrollTop + windowHeight >= fullHeight - 600 && 
-          !this.loadingMore && 
+      if (scrollTop + windowHeight >= fullHeight - 600 &&
+          !this.loadingMore &&
           this.currentPage < this.lastPage) {
         this.loadNextPage();
       }
@@ -493,10 +538,10 @@ export default {
     // New method: Rotate array for fresh perspective on each refresh
     rotateArrayWithOffset(array) {
       if (!array || array.length === 0) return array;
-      
+
       // Get stored rotation offset or create new one
       let offset = localStorage.getItem('dating_rotation_offset');
-      
+
       if (offset === null) {
         // First time: random offset
         offset = Math.floor(Math.random() * array.length);
@@ -507,7 +552,7 @@ export default {
         const nextOffset = (offset + 1) % array.length;
         localStorage.setItem('dating_rotation_offset', nextOffset);
       }
-      
+
       // Rotate array
       const rotated = [...array];
       const firstPart = rotated.splice(0, offset);
@@ -565,7 +610,7 @@ export default {
 
         // Apply age filter
         newUsers = this.filterUsersByAge(newUsers);
-        
+
         // Apply rotation ONLY on first page load and when no filters active
         if (page === 1 && !this.hasActiveFilters()) {
           newUsers = this.rotateArrayWithOffset(newUsers);
@@ -649,6 +694,8 @@ export default {
     },
 
     goToDetails(id) {
+      this.lastViewedId = id;
+      this.saveHomeState();
       this.$router.push(`/details/${id}`);
     },
 
@@ -723,7 +770,7 @@ export default {
           }
         });
       }, { threshold: 0.1 });
-      
+
       this.$nextTick(() => {
         document.querySelectorAll('.companion-card').forEach(card => {
           card.classList.add('card-fade-ready');
@@ -780,6 +827,69 @@ export default {
       this.typeNextCharacter();
     },
 
+    saveHomeState() {
+      const state = {
+        scrollTop: window.scrollY,
+        search: this.search,
+        filters: this.filters,
+        currentPage: this.currentPage,
+        currentDisplayIndex: this.currentDisplayIndex,
+        displayedPeople: this.displayedPeople,
+        allPeople: this.allPeople,
+        lastPage: this.lastPage,
+        hasMore: this.hasMore,
+        lastViewedId: this.lastViewedId
+      };
+      sessionStorage.setItem('home_state', JSON.stringify(state));
+    },
+
+    restoreHomeState() {
+      const stateJson = sessionStorage.getItem('home_state');
+      if (!stateJson) return false;
+
+      try {
+        const state = JSON.parse(stateJson);
+        this.search = state.search || "";
+        this.filters = state.filters || this.filters;
+        this.currentPage = state.currentPage || 1;
+        this.currentDisplayIndex = state.currentDisplayIndex || 0;
+        this.displayedPeople = state.displayedPeople || this.displayedPeople;
+        this.allPeople = state.allPeople || this.allPeople;
+        this.lastPage = state.lastPage || this.lastPage;
+        this.hasMore = typeof state.hasMore === 'boolean' ? state.hasMore : this.hasMore;
+        this.lastViewedId = state.lastViewedId || null;
+
+        this.$nextTick(() => {
+          let attempts = 0;
+          const tryScroll = () => {
+            attempts += 1;
+            const targetCard = this.lastViewedId ? this.cardRefs[this.lastViewedId] : null;
+
+            if (targetCard) {
+              targetCard.scrollIntoView({ block: 'center', behavior: 'auto' });
+              this.refreshObserver();
+              this.setupSmoothScrollBehavior();
+              return;
+            }
+
+            if (attempts < 5) {
+              window.requestAnimationFrame(tryScroll);
+              return;
+            }
+
+            window.scrollTo(0, state.scrollTop || 0);
+            this.refreshObserver();
+            this.setupSmoothScrollBehavior();
+          };
+          tryScroll();
+        });
+        return true;
+      } catch (err) {
+        console.error('Failed to restore home state', err);
+        return false;
+      }
+    },
+
     typeNextCharacter() {
       const fullText = this.placeholders[this.placeholderIndex];
 
@@ -809,6 +919,8 @@ export default {
 </script>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700;800&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -816,44 +928,89 @@ export default {
 }
 
 .dating-app {
+  --ink: #241522;
+  --mauve: #8C7288;
+  --cream: #FBF3EE;
+  --rose-soft: #FDE6E0;
+  --plum: #2B1826;
+  --plum-2: #4A2438;
+  --coral: #FF6B57;
+  --coral-deep: #E8503F;
+  --gold: #FFB648;
+  --line: #F0E1E6;
+
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: linear-gradient(180deg, #fff8fc 0%, #fdfdff 100%);
+  background: var(--cream);
   min-height: 100vh;
   padding-bottom: 88px;
-  color: #22172d;
+  color: var(--ink);
   overflow-x: hidden;
 }
 
+/* ---------- Header ---------- */
+
 .hero-header {
-  background: linear-gradient(135deg, #ff4d7a 0%, #ff2d67 48%, #d8004f 100%);
-  border-radius: 0 0 32px 32px;
-  padding: 28px 18px 52px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255,182,72,0.35) 0%, rgba(255,182,72,0) 55%),
+    linear-gradient(155deg, var(--plum) 0%, var(--plum-2) 42%, var(--coral) 100%);
+  border-radius: 0 0 36px 36px;
+  padding: 26px 18px 50px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 16px 34px rgba(216, 0, 79, 0.18);
+  box-shadow: 0 18px 40px rgba(43, 24, 38, 0.28);
 }
 
 .hero-header::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, rgba(255,255,255,0.18), transparent 38%, rgba(255,255,255,0.08));
+  background: linear-gradient(120deg, rgba(255,255,255,0.10), transparent 40%, rgba(255,255,255,0.04));
   pointer-events: none;
 }
 
 .header-glow {
   position: absolute;
-  top: -40%;
-  right: -18%;
-  width: 230px;
-  height: 230px;
-  background: radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 70%);
+  top: -46%;
+  right: -20%;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(255,220,150,0.30) 0%, rgba(255,220,150,0) 70%);
   border-radius: 50%;
+}
+
+/* signature: faint interlocking-ring texture, echoing the Heart Link mark */
+.header-links {
+  position: absolute;
+  inset: 0;
+  opacity: 0.10;
+  background-image: radial-gradient(circle at 20% 60%, transparent 15px, transparent 16px, rgba(255,255,255,0.5) 16.5px, transparent 17px),
+    radial-gradient(circle at 26% 60%, transparent 15px, transparent 16px, rgba(255,255,255,0.5) 16.5px, transparent 17px);
+  background-size: 90px 90px;
+  pointer-events: none;
 }
 
 .header-content {
   position: relative;
   z-index: 2;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+}
+
+.brand-word {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: #FCEEE3;
 }
 
 .hero-badge {
@@ -862,26 +1019,29 @@ export default {
   gap: 7px;
   padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.16);
-  color: #fff;
-  font-size: 12px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #FCEEE3;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   backdrop-filter: blur(8px);
 }
 
 .main-title {
-  font-size: 30px;
-  font-weight: 800;
-  color: white;
-  letter-spacing: -0.6px;
-  line-height: 1.15;
+  font-family: 'Fraunces', serif;
+  font-size: 34px;
+  font-weight: 600;
+  color: #FFF8F1;
+  letter-spacing: -0.4px;
+  line-height: 1.12;
 }
 
 .accent {
-  background: linear-gradient(120deg, #ffe26d, #ffa75a);
+  font-style: italic;
+  background: linear-gradient(120deg, #FFDA9A, var(--gold) 60%, #FF9C6B);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -889,32 +1049,28 @@ export default {
 }
 
 .sub-headline {
-  color: rgba(255,255,255,0.92);
-  margin-top: 8px;
+  color: rgba(255,248,241,0.82);
+  margin-top: 9px;
   font-weight: 500;
   font-size: 15px;
 }
 
 .rotation-indicator {
-  background: rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.16);
   backdrop-filter: blur(8px);
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
   font-size: 12px;
-  margin-top: 12px;
-  color: white;
+  margin-top: 14px;
+  color: #FCEEE3;
 }
 
 .rotation-indicator i {
-  animation: rotateHint 0.6s ease;
-}
-
-@keyframes rotateHint {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(180deg); }
+  color: var(--gold);
 }
 
 .action-bar {
@@ -927,25 +1083,25 @@ export default {
 
 .search-container {
   flex: 1;
-  background: rgba(255,255,255,0.97);
-  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,251,247,0.98);
+  border: 1px solid rgba(255,255,255,0.4);
   border-radius: 999px;
   display: flex;
   align-items: center;
   padding: 0 16px;
   gap: 10px;
   transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-  box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+  box-shadow: 0 12px 26px rgba(43,24,38,0.18);
 }
 
 .search-container.focused {
-  box-shadow: 0 0 0 3px rgba(255,255,255,0.35), 0 12px 24px rgba(0,0,0,0.13);
+  box-shadow: 0 0 0 3px rgba(255,182,72,0.35), 0 12px 24px rgba(43,24,38,0.2);
   transform: translateY(-1px);
 }
 
 .search-icon {
-  color: #ff5f8f;
-  font-size: 17px;
+  color: var(--coral);
+  font-size: 16px;
 }
 
 .search-input-wrapper {
@@ -964,7 +1120,7 @@ export default {
   outline: none;
   position: relative;
   z-index: 2;
-  color: #24172d;
+  color: var(--ink);
 }
 
 .animated-placeholder {
@@ -972,7 +1128,7 @@ export default {
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  color: #8b8692;
+  color: var(--mauve);
   font-size: 15px;
   pointer-events: none;
   white-space: nowrap;
@@ -986,8 +1142,12 @@ export default {
 
 .cursor {
   display: inline-block;
-  animation: blink 0.7s step-end infinite;
-  margin-left: 2px;
+  width: 1px;
+  height: 15px;
+  background: var(--mauve);
+  animation: blink 0.8s step-end infinite;
+  margin-left: 3px;
+  vertical-align: middle;
 }
 
 @keyframes blink {
@@ -996,18 +1156,19 @@ export default {
 }
 
 .filter-chip {
-  background: rgba(255,255,255,0.96);
+  background: rgba(255,251,247,0.96);
   border: none;
   padding: 0 18px;
   border-radius: 999px;
   font-weight: 700;
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #ff5f8f;
+  color: var(--coral-deep);
   cursor: pointer;
   transition: 0.2s ease;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+  box-shadow: 0 10px 20px rgba(43,24,38,0.15);
 }
 
 .filter-chip:hover {
@@ -1015,9 +1176,23 @@ export default {
 }
 
 .filter-chip.active {
-  background: linear-gradient(135deg, #ff4d7a, #ff7a4a);
+  background: linear-gradient(135deg, var(--coral), var(--gold));
   color: white;
 }
+
+.filter-chip:focus-visible,
+.search-input-modern:focus-visible,
+.close-filter:focus-visible,
+.chat-preview-btn:focus-visible,
+.like-btn:focus-visible,
+.btn-clear:focus-visible,
+.btn-apply:focus-visible,
+.video-ctrl:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Filter modal ---------- */
 
 .filter-modal {
   position: fixed;
@@ -1027,11 +1202,11 @@ export default {
   max-width: 520px;
   margin: 0 auto;
   right: 0;
-  background: rgba(255,255,255,0.97);
+  background: rgba(255,251,247,0.98);
   z-index: 1000;
   padding: 24px;
   border-radius: 0 0 28px 28px;
-  box-shadow: 0 14px 36px rgba(0,0,0,0.16);
+  box-shadow: 0 18px 40px rgba(43,24,38,0.22);
   backdrop-filter: blur(12px);
 }
 
@@ -1043,8 +1218,25 @@ export default {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
-  font-size: 20px;
-  color: #24172d;
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.filter-modal-header i {
+  color: var(--coral);
+  margin-right: 6px;
+}
+
+.close-filter {
+  background: var(--rose-soft);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--coral-deep);
+  cursor: pointer;
 }
 
 .filter-grid {
@@ -1056,25 +1248,31 @@ export default {
 .filter-field label {
   font-size: 12px;
   font-weight: 700;
-  color: #756d7c;
+  color: var(--mauve);
   display: block;
   margin-bottom: 6px;
+}
+
+.filter-field label i {
+  color: var(--coral);
+  width: 14px;
 }
 
 .filter-field input, .filter-field select {
   width: 100%;
   padding: 12px 13px;
   border-radius: 14px;
-  border: 1px solid #efe9f1;
-  background: #fcf9fd;
+  border: 1px solid var(--line);
+  background: var(--cream);
   transition: 0.2s ease;
-  color: #24172d;
+  color: var(--ink);
+  font-size: 14px;
 }
 
 .filter-field input:focus, .filter-field select:focus {
   outline: none;
-  border-color: #ff6c95;
-  box-shadow: 0 0 0 3px rgba(255,108,149,0.15);
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(255,107,87,0.14);
 }
 
 .filter-actions {
@@ -1088,18 +1286,21 @@ export default {
   padding: 11px 18px;
   border-radius: 999px;
   font-weight: 700;
+  font-size: 14px;
   border: none;
   cursor: pointer;
   transition: 0.2s ease;
 }
 
-.btn-clear { background: #f4eff6; color: #5d5564; }
-.btn-clear:hover { background: #ece4f0; }
-.btn-apply { background: linear-gradient(135deg, #ff5f8f, #ff8e57); color: white; }
-.btn-apply:hover { transform: translateY(-1px); }
+.btn-clear { background: var(--rose-soft); color: var(--coral-deep); }
+.btn-clear:hover { background: #FBD5CC; }
+.btn-apply { background: linear-gradient(135deg, var(--coral), var(--gold)); color: white; }
+.btn-apply:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(255,107,87,0.3); }
+
+/* ---------- Feed ---------- */
 
 .feed-container {
-  padding: 24px 16px;
+  padding: 26px 16px;
 }
 
 .cards-grid {
@@ -1109,27 +1310,27 @@ export default {
 }
 
 .companion-card {
-  background: rgba(255,255,255,0.94);
-  border: 1px solid rgba(235, 228, 241, 0.92);
-  border-radius: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 26px;
   overflow: hidden;
-  box-shadow: 0 16px 34px rgba(35, 23, 45, 0.06);
-  transition: all 0.32s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-  opacity: 0;
-  transform: translateY(18px);
-  animation: cardFadeInUp 0.5s forwards;
+  box-shadow: 0 14px 30px rgba(43, 24, 38, 0.07);
+  transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.32s ease, opacity 0.5s ease;
 }
 
-@keyframes cardFadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.companion-card.card-fade-ready {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.companion-card.card-fade-ready.card-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .companion-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  box-shadow: 0 20px 40px rgba(35, 23, 45, 0.1);
+  transform: translateY(-4px) scale(1.008);
+  box-shadow: 0 22px 40px rgba(43, 24, 38, 0.13);
 }
 
 .media-wrapper {
@@ -1142,11 +1343,22 @@ export default {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   display: block;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s ease;
+  background: var(--rose-soft);
 }
 
 .companion-card:hover .card-media {
-  transform: scale(1.02);
+  transform: scale(1.03);
+}
+
+.media-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 100%);
+  pointer-events: none;
 }
 
 .video-container {
@@ -1160,21 +1372,25 @@ export default {
   right: 0;
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 18px;
   z-index: 5;
 }
 
 .video-ctrl {
-  background: rgba(0,0,0,0.72);
+  background: rgba(43,24,38,0.72);
   backdrop-filter: blur(8px);
   border: none;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   color: white;
-  font-size: 18px;
+  font-size: 16px;
   cursor: pointer;
   transition: 0.2s ease;
+}
+
+.video-ctrl:hover {
+  background: rgba(43,24,38,0.9);
 }
 
 .card-badges {
@@ -1185,26 +1401,27 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  z-index: 2;
 }
 
 .rating-badge {
-  background: rgba(0,0,0,0.62);
+  background: rgba(43,24,38,0.62);
   backdrop-filter: blur(8px);
-  padding: 6px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
-  color: #ffd56d;
+  color: var(--gold);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .like-btn {
-  background: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.96);
   border: none;
   padding: 0 14px;
-  height: 42px;
+  height: 40px;
   border-radius: 999px;
-  font-size: 17px;
-  color: #b7b0bb;
+  font-size: 16px;
+  color: #C9BFC6;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -1212,14 +1429,17 @@ export default {
   transition: 0.2s ease;
 }
 
+.like-btn:hover {
+  transform: scale(1.05);
+}
+
 .like-btn.liked {
-  color: #ff3366;
+  color: var(--coral);
   background: white;
-  transform: scale(1.04);
 }
 
 .like-count {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
@@ -1235,75 +1455,118 @@ export default {
 }
 
 .name-row h3 {
-  font-size: 18px;
-  font-weight: 700;
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #24172d;
+  color: var(--ink);
 }
 
 .verified-icon {
-  width: 20px;
-  height: 20px;
-  vertical-align: middle;
+  flex-shrink: 0;
 }
 
 .distance {
-  font-size: 13px;
-  color: #8b8692;
+  font-size: 12.5px;
+  color: var(--mauve);
+  white-space: nowrap;
+}
+
+.distance i {
+  color: var(--coral);
 }
 
 .status-tag {
-  background: #ffe9f0;
-  display: inline-block;
+  background: var(--rose-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  color: #ff5f8f;
-  margin: 10px 0 8px;
+  color: var(--coral-deep);
+  margin: 11px 0 9px;
+}
+
+.status-dot {
+  font-size: 6px;
+  color: #3FCB7A;
 }
 
 .subtitle {
-  color: #6c6470;
+  color: var(--mauve);
   font-size: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 15px;
+  line-height: 1.4;
 }
 
 .chat-preview-btn {
-  background: linear-gradient(135deg, #ff0058 0%, #df004c 100%);
+  background: linear-gradient(135deg, var(--coral) 0%, var(--coral-deep) 100%);
   border: none;
-  padding: 12px 18px;
+  padding: 13px 18px;
   border-radius: 999px;
   color: white;
   font-weight: 700;
+  font-size: 14.5px;
   width: 100%;
   cursor: pointer;
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 8px;
   transition: 0.2s ease;
 }
 
 .chat-preview-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 16px rgba(223, 0, 76, 0.2);
+  box-shadow: 0 10px 20px rgba(232, 80, 63, 0.3);
 }
+
+/* ---------- Empty / loading states ---------- */
 
 .loading-skeleton, .empty-state {
   text-align: center;
   padding: 60px 20px;
-  color: #aaa;
+  color: var(--mauve);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.empty-mark {
+  margin-bottom: 6px;
+}
+
+.empty-state h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.empty-state p {
+  font-size: 14px;
+  max-width: 280px;
+}
+
+.empty-cta {
+  margin-top: 12px;
 }
 
 .skeleton-card {
-  height: 480px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  height: 460px;
+  background: linear-gradient(90deg, #F6EAE6 25%, #FBF0EC 50%, #F6EAE6 75%);
   background-size: 200% 100%;
   animation: loading 1.5s infinite;
-  border-radius: 28px;
-  margin-bottom: 24px;
+  border-radius: 26px;
+  margin-bottom: 22px;
 }
 
 @keyframes loading {
@@ -1317,19 +1580,21 @@ export default {
   align-items: center;
   gap: 12px;
   padding: 20px;
+  color: var(--mauve);
+  font-size: 14px;
 }
 
 .dot-floating {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: #ff6b9e;
+  background: linear-gradient(135deg, var(--coral), var(--gold));
   animation: pulse 0.8s infinite alternate;
 }
 
 @keyframes pulse {
-  from { opacity: 0.3; transform: scale(0.8); }
-  to { opacity: 1; transform: scale(1.2); }
+  from { opacity: 0.35; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.15); }
 }
 
 .card-list-enter-active, .card-list-leave-active { transition: all 0.4s; }
@@ -1338,29 +1603,53 @@ export default {
 .end-message {
   text-align: center;
   padding: 40px 20px;
-  color: #999;
+  color: var(--mauve);
 }
 
 .end-message i {
-  font-size: 48px;
-  color: #ff6b9e;
-  margin-bottom: 12px;
+  font-size: 40px;
+  color: var(--coral);
+  margin-bottom: 10px;
   display: inline-block;
-  animation: heartbeat 1.5s ease infinite;
 }
 
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
+.end-message p {
+  color: var(--ink);
+  font-weight: 600;
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+}
+
+.end-sub {
+  font-size: 13px;
+  color: var(--mauve);
 }
 
 @media (max-width: 480px) {
   .hero-header {
-    padding: 24px 18px 44px;
+    padding: 22px 18px 42px;
+  }
+  .main-title {
+    font-size: 29px;
+  }
+  .filter-chip-label {
+    display: none;
   }
   .filter-chip {
-    padding: 0 16px;
-    display: none;
+    padding: 0 14px;
+  }
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companion-card,
+  .card-media,
+  .dot-floating,
+  .cursor {
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>

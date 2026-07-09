@@ -106,7 +106,11 @@
     </div>
 
     <!-- Actual content -->
-    <router-view v-else />
+    <router-view v-slot="{ Component }" v-else>
+      <keep-alive include="DatingHome">
+        <component :is="Component" />
+      </keep-alive>
+    </router-view>
   </div>
 </template>
 

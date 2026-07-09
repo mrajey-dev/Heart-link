@@ -11,7 +11,7 @@ import ChatWindow from '@/views/ChatWindow.vue'
 
 const routes = [
   { path: "/", name: "AuthPage", component: () => import('@/views/AuthPage.vue') },
-  { path: "/home", component: Home },
+  { path: "/home", name: "Home", component: Home },
   {
     path: "/details/:id",
     name: "Details",
@@ -63,5 +63,9 @@ const routes = [
 
 export default createRouter({
   history: createWebHistory(),
-  routes
+  routes,
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    return false;
+  }
 });
